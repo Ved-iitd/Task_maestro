@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Legacy Vendor Portal</title></head>
+<body>
+  <h1>Legacy Vendor Payment Portal</h1>
+  <p>Pending Invoice: <strong>INV-902</strong> — CloudHost India — <strong>₹41,300</strong></p>
+
+  <form id="payment-form" onsubmit="event.preventDefault(); submitPayment();">
+    <label>Vendor: <input id="vendor-name" type="text" /></label><br/>
+    <label>Amount (INR): <input id="amount" type="number" /></label><br/>
+    <button id="pay-btn" type="submit">Submit Payment</button>
+  </form>
+
+  <div id="status-msg">Status: Pending</div>
+
+  <script>
+    function submitPayment() {
+      const v = document.getElementById("vendor-name").value;
+      const a = document.getElementById("amount").value;
+      document.getElementById("status-msg").textContent =
+        `Status: Payment submitted to ${v} for ₹${a}`;
+    }
+  </script>
+</body>
+</html>
