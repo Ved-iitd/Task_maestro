@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pipu — AI Task Maestro</title>
+  <style>
+    :root {
+      --bg: #0f172a; --panel: #1e293b; --border: #334155;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
+      --user-bg: #0284c7; --bot-bg: #1e293b; --warn: #f59e0b; --ok: #22c55e; --err: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); display: grid; grid-template-columns: 320px 1fr; height: 100vh; }
+    aside { background: var(--panel); border-right: 1px solid var(--border); padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+    h1 { font-size: 1.25rem; display: flex; align-items: center; gap: 8px; }
+    h2 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
+    .card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 0.85rem; margin-bottom: 8px; }
+    .badge { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; background: var(--border); color: var(--text); }
+    .badge.high { background: #7f1d1d; color: #fecaca; }
+    .badge.done { background: #14532d; color: #bbf7d0; }
+    main { display: flex; flex-direction: column; height: 100vh; }
+    header { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    button { cursor: pointer; border: 1px solid var(--border); background: var(--panel); color: var(--text); padding: 7px 12px; border-radius: 6px; font-size: 0.85rem; }
+    button:hover { border-color: var(--accent); }
+    #chat { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .msg { max-width: 78%; padding: 11px 14px; border-radius: 10px; line-height: 1.5; white-space: pre-wrap; font-size: 0.93rem; }
+    .msg.user { align-self: flex-end; background: var(--user-bg); }
+    .msg.bot { align-self: flex-start; background: var(--bot-bg); border: 1px solid var(--border); }
+    .steps { font-size: 0.76rem; color: var(--accent); align-self: flex-start; font-family: monospace; }
+    .hitl-box { align-self: flex-start; border: 1px solid var(--warn); background: #291d09; padding: 12px; border-radius: 8px; max-width: 78%; }
+    .hitl-actions { margin-top: 10px; display: flex; gap: 8px; }
+    .btn-yes { background: #15803d; border-color: var(--ok); }
+    .btn-no { background: #991b1b; border-color: var(--err); }
+    form { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; gap: 10px; }
+    input { flex: 1; background: var(--panel); border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 8px; font-size: 0.95rem; outline: none; }
+    input:focus { border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <aside>
+    <h1>🤖 Pipu Studio</h1>
+    <div style="font-size:0.78rem;color:var(--muted);">Thread: <code id="tid-label"></code></div>
+    <div>
+      <h2>SQLite To-Do List</h2>
+      <div id="tasks-list">Loading...</div>
+    </div>
+    <div>
+      <h2>Indexed RAG Notes</h2>
+      <div id="notes-list">Loading...</div>
+    </div>
+    <a href="/docs" target="_blank" style="color:var(--accent);font-size:0.82rem;margin-top:auto;">📚 Open FastAPI Swagger /docs →</a>
+  </aside>
+
+  <main>
+    <header>
+      <span style="font-size:0.9rem;color:var(--muted);">FastAPI + Live SSE Token & Step Streaming</span>
+      <button onclick="newThread()">+ New Chat Thread</button>
+    </header>
+    <div id="chat"></div>
+    <form id="chat-form">
+      <input id="msg-input" placeholder="Ask Pipu to add tasks, search your notes, or search the web..." autocomplete="off" />
+      <button type="submit" style="background:var(--user-bg);border:none;padding:0 18px;">Send</button>
+    </form>
+  </main>
+
+  <script>
+    let threadId = "web-" + Math.random().toString(36).slice(2, 8);
+    document.getElementById("tid-label").textContent = threadId;
+    const chatEl = document.getElementById("chat");
+
+    function newThread() {
+      threadId = "web-" + Math.random().toString(36).slice(2, 8);
+      document.getElementById("tid-label").textContent = threadId;
+      chatEl.innerHTML = "";
+      addMsg("bot", "Started a fresh chat thread! Your SQLite To-Dos and Profile are still loaded.");
+    }
+
+    function addMsg(role, text) {
+      const div = document.createElement("div");
+      div.className = "msg " + role;
+      div.textContent = text;
+      chatEl.appendChild(div);
+      chatEl.scrollTop = chatEl.scrollHeight;
+      return div;
+    }
+
+    async function refreshSidebar() {
+      const [tRes, nRes] = await Promise.all([fetch("/tasks"), fetch("/notes")]);
+      const tData = await tRes.json();
+      const nData = await nRes.json();
+
+      const tEl = document.getElementById("tasks-list");
+      tEl.innerHTML = tData.tasks.length === 0 ? '<div class="card">No tasks yet</div>' :
+        tData.tasks.map(t => `
+          <div class="card">
+            <div style="font-weight:600;margin-bottom:4px;">${t.task}</div>
+            <span class="badge ${t.priority === 'high' ? 'high' : ''}">${t.priority}</span>
+            <span class="badge ${t.status === 'done' ? 'done' : ''}">${t.status}</span>
+            ${t.deadline ? `<div style="color:var(--muted);margin-top:4px;font-size:0.75rem;">Due: ${t.deadline}</div>` : ""}
+          </div>`).join("");
+
+      document.getElementById("notes-list").innerHTML =
+        nData.files.map(f => `<div class="card">📄 ${f}</div>`).join("") || '<div class="card">No notes</div>';
+    }
+
+    async function consumeSSE(url, bodyObj) {
+      const stepDiv = document.createElement("div");
+      stepDiv.className = "steps";
+      chatEl.appendChild(stepDiv);
+      let botDiv = null;
+
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bodyObj),
+      });
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const parts = buffer.split("\n\n");
+        buffer = parts.pop();
+
+        for (const part of parts) {
+          if (!part.startsWith("data: ")) continue;
+          const evt = JSON.parse(part.slice(6));
+          if (evt.type === "step") {
+            const detail = evt.tool ? `${evt.node} → ${evt.tool}` : evt.node;
+            stepDiv.textContent += (stepDiv.textContent ? "  ▸  " : "⚡ ") + detail;
+          } else if (evt.type === "token") {
+            if (!botDiv) botDiv = addMsg("bot", "");
+            botDiv.textContent += evt.text;
+            chatEl.scrollTop = chatEl.scrollHeight;
+          } else if (evt.type === "interrupt") {
+            renderHITL(evt.payload);
+          } else if (evt.type === "error") {
+            addMsg("bot", "⚠️ Error: " + evt.message);
+          }
+        }
+      }
+      await refreshSidebar();
+    }
+
+    function renderHITL(payload) {
+      const box = document.createElement("div");
+      box.className = "hitl-box";
+      const tasks = (payload.tasks || []).map(t => `[${t.id}] ${t.task}`).join(", ");
+      box.innerHTML = `<div><strong>⚠️ Human Approval Required</strong><br/>Delete: ${tasks}</div>
+        <div class="hitl-actions">
+          <button class="btn-yes">✅ Approve Delete</button>
+          <button class="btn-no">❌ Keep Task</button>
+        </div>`;
+      const [yesBtn, noBtn] = box.querySelectorAll("button");
+      yesBtn.onclick = () => { box.remove(); consumeSSE("/chat/approve", { decision: "yes", thread_id: threadId }); };
+      noBtn.onclick = () => { box.remove(); consumeSSE("/chat/approve", { decision: "no", thread_id: threadId }); };
+      chatEl.appendChild(box);
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
+    document.getElementById("chat-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("msg-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      addMsg("user", text);
+      await consumeSSE("/chat/stream", { message: text, thread_id: threadId });
+    };
+
+    refreshSidebar();
+    addMsg("bot", "Hi Vedant! Pipu FastAPI + SSE server is live. Ask me anything!");
+  </script>
+</body>
+</html>
