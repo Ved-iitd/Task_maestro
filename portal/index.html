@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Engineering Control Center</title>
+  <style>
+    :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --accent:#38bdf8; --btn:#0284c7; --ok:#22c55e; --warn:#f59e0b; --err:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
+    body { background:var(--bg); color:var(--text); padding:24px; max-width:1240px; margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; border-bottom:1px solid var(--border); padding-bottom:16px; }
+    h1 { font-size:1.45rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:18px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:10px; }
+    .card h2 { font-size:1rem; color:var(--accent); }
+    .card p { font-size:0.82rem; color:var(--muted); line-height:1.4; }
+    label { font-size:0.78rem; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+    input, select, textarea { background:#030712; border:1px solid var(--border); color:var(--text); padding:8px 10px; border-radius:6px; font-size:0.85rem; }
+    button { background:var(--btn); color:#fff; border:none; padding:9px 14px; border-radius:6px; cursor:pointer; font-weight:600; font-size:0.85rem; }
+    button:hover { opacity:0.9; }
+    .out-box { background:#030712; border:1px solid var(--border); border-radius:8px; padding:12px; font-size:0.83rem; line-height:1.5; min-height:54px; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:600; margin-right:6px; }
+    .pill.ok { background:#14532d; color:#bbf7d0; }
+    .pill.err { background:#7f1d1d; color:#fecaca; }
+    .pill.info { background:#0c4a6e; color:#bae6fd; }
+    details { margin-top:8px; font-size:0.74rem; color:var(--muted); }
+    details pre { margin-top:6px; white-space:pre-wrap; color:#94a3b8; max-height:120px; overflow:auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>🚀 AI Engineering Control Center</h1>
+      <p style="color:var(--muted);font-size:0.86rem;">Clean Interactive Dashboard for All 7 Production Modules</p>
+    </div>
+    <a href="/docs" target="_blank" style="color:var(--accent);font-size:0.86rem;">📚 Swagger /docs →</a>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Enterprise RBAC + Table-Safe RAG</h2>
+      <p>Test DB-level role filtering (`sales` vs `hr` asking for salaries).</p>
+      <label>User Role <select id="rag-role"><option value="sales">sales</option><option value="hr">hr</option><option value="admin">admin</option></select></label>
+      <label>Query <input id="rag-q" value="What is the VP of Sales base salary?" /></label>
+      <button onclick="runCard('rag-out', '/api/rag/query', {query:v('rag-q'), user_role:v('rag-role')}, fmtRag)">Run RBAC RAG</button>
+      <div id="rag-out" class="out-box">Ready to test...</div>
+    </div>
+
+    <div class="card">
+      <h2>2. Parallel Multi-Agent Auditor (Send)</h2>
+      <p>Fans out 3 specialist auditors simultaneously via LangGraph Send().</p>
+      <label>Contract Text <textarea id="aud-txt" rows="3">CloudHost Corp supplies GPU servers at ₹1,20,000/month. Late payments incur 5% monthly interest.</textarea></label>
+      <button onclick="runCard('aud-out', '/api/auditor/run', {contract_text:v('aud-txt')}, fmtAud)">Run Parallel Audit</button>
+      <div id="aud-out" class="out-box">Ready to test...</div>
+    </div>
+
+    <div class="card">
+      <h2>3. JWT Auth + PII Redaction</h2>
+      <p>Mints a signed JWT and strips emails, phones, and PANs before LLM calls.</p>
+      <label>Role <input id="sec-role" value="sales" /></label>
+      <label>Input Text <input id="sec-txt" value="Email vedant@example.com or call +91-9876543210 (PAN ABCDE1234F)." /></label>
+      <button onclick="runCard('sec-out', '/api/security/test', {user_id:'vedant', role:v('sec-role'), text:v('sec-txt')}, fmtSec)">Test JWT & PII Mask</button>
+      <div id="sec-out" class="out-box">Ready to test...</div>
+    </div>
+
+    <div class="card">
+      <h2>4. Document AI (Invoice Math Guard)</h2>
+      <p>Catches LLM arithmetic hallucinations deterministically (`qty * unit_price`).</p>
+      <label>Qty <input id="doc-qty" type="number" value="3" /></label>
+      <label>Unit Price <input id="doc-price" type="number" value="100" /></label>
+      <label>Claimed Line Total (try 350!) <input id="doc-tot" type="number" value="350" /></label>
+      <button onclick="runCard('doc-out', '/api/doc-ai/validate', {qty:+v('doc-qty'), unit_price:+v('doc-price'), line_total:+v('doc-tot')}, fmtDoc)">Validate Invoice Math</button>
+      <div id="doc-out" class="out-box">Ready to test...</div>
+    </div>
+
+    <div class="card">
+      <h2>5. Playwright Browser Agent + HITL</h2>
+      <p>Launches headless Chromium, fills vendor form, and tests `interrupt()`.</p>
+      <label>Vendor <input id="br-ven" value="CloudHost India" /></label>
+      <label>HITL Decision <select id="br-dec"><option value="yes">yes (Approve Pay)</option><option value="no">no (Block Pay)</option></select></label>
+      <button onclick="runCard('br-out', '/api/browser/run', {vendor:v('br-ven'), amount:'41300', decision:v('br-dec')}, fmtBrowser)">Run Headless Browser</button>
+      <div id="br-out" class="out-box">Ready to test...</div>
+    </div>
+
+    <div class="card">
+      <h2>6. Durable Job Queue + Auto-Retry</h2>
+      <p>Enqueues batch job, simulates Attempt 1 crash, and succeeds on Attempt 2.</p>
+      <label>Batch Name <input id="job-name" value="Q4_Invoices" /></label>
+      <button onclick="runCard('job-out', '/api/jobs/demo', {batch_name:v('job-name'), doc_count:50}, fmtJobs)">Run Queue + Retry</button>
+      <div id="job-out" class="out-box">Ready to test...</div>
+    </div>
+
+    <div class="card">
+      <h2>7. Voice AI Pipeline (STT → LLM → TTS)</h2>
+      <p>Speak into your mic (Chrome/Safari) or type below to hear sentence-chunked playback.</p>
+      <label>Spoken Input <input id="voi-txt" value="What is my top task today?" /></label>
+      <div style="display:flex;gap:8px;">
+        <button id="mic-btn" type="button" onclick="startMic()" style="background:#dc2626;flex:1;">🎤 Speak</button>
+        <button type="button" onclick="runVoice()" style="flex:1;">▶ Run & Speak</button>
+      </div>
+      <div id="voi-out" class="out-box">Ready to test...</div>
+    </div>
+  </div>
+
+  <script>
+    const v = (id) => document.getElementById(id).value;
+    const rawToggle = (d) => `<details><summary>View raw JSON</summary><pre>${JSON.stringify(d, null, 2)}</pre></details>`;
+
+    async function runCard(outId, url, body, formatter) {
+      const el = document.getElementById(outId);
+      el.innerHTML = `<span class="pill info">Running...</span>`;
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        el.innerHTML = formatter(data) + rawToggle(data);
+        return data;
+      } catch (e) {
+        el.innerHTML = `<span class="pill err">Error</span> ${e}`;
+      }
+    }
+
+    const fmtRag = (d) => {
+      if (!d.chunks.length) return `<span class="pill ok">Blocked / 0 Hits</span> No authorized docs for role <b>${d.user_role}</b>.`;
+      return `<span class="pill ok">${d.count} Chunk(s)</span> Top source: <b>${d.chunks[0].source}</b> (score ${d.chunks[0].rerank_score})<br><small style="color:#9ca3af">${d.chunks[0].content.slice(0, 140)}...</small>`;
+    };
+
+    const fmtAud = (d) => `<span class="pill ok">${d.tracks_completed} Parallel Tracks</span><br>` +
+      d.findings.map(f => `• <b>${f.focus_area}</b> (${f.latency_sec}s)`).join("<br>");
+
+    const fmtSec = (d) => `<span class="pill ok">JWT Verified (${d.enforced_role})</span><br><b>Masked:</b> ${d.redacted_text}`;
+
+    const fmtDoc = (d) => d.valid
+      ? `<span class="pill ok">Math Valid</span> Total: <b>₹${d.invoice.grand_total}</b>`
+      : `<span class="pill err">Hallucination Caught</span> ${d.error}`;
+
+    const fmtBrowser = (d) => `<span class="pill ok">HITL: ${d.decision.toUpperCase()}</span><br><b>Result:</b> ${d.final_status}`;
+
+    const fmtJobs = (d) => `<span class="pill ok">${d.after_attempt_2.status.toUpperCase()}</span> Job <code>${d.job_id}</code><br>Attempt 1: ${d.after_attempt_1.status} → Attempt 2: ${d.after_attempt_2.status} (${d.after_attempt_2.result.audited_docs} docs)`;
+
+    const fmtVoice = (d) => `<span class="pill ok">TTFA: ${d.time_to_first_audio_sec}s</span> Total: ${d.total_time_sec}s<br>` +
+      d.sentences_spoken.map((s, i) => `${i + 1}. ${s}`).join("<br>");
+
+    async function runVoice() {
+      const data = await runCard("voi-out", "/api/voice/run", { spoken_text: v("voi-txt") }, fmtVoice);
+      if (data && data.sentences_spoken && "speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+          for (const s of data.sentences_spoken) {
+            window.speechSynthesis.speak(new SpeechSynthesisUtterance(s));
+          }
+        } catch (_) {}
+      }
+    }
+
+    function startMic() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const out = document.getElementById("voi-out");
+      if (!SpeechRec) {
+        out.innerHTML = `<span class="pill err">Unavailable</span> Browser mic requires Chrome or Safari. Type your input above and click <b>▶ Run & Speak</b>.`;
+        return;
+      }
+      const btn = document.getElementById("mic-btn");
+      const rec = new SpeechRec();
+      rec.lang = "en-US";
+      rec.interimResults = false;
+      btn.textContent = "🎙️ Listening...";
+      rec.onresult = (evt) => {
+        document.getElementById("voi-txt").value = evt.results[0][0].transcript;
+        runVoice();
+      };
+      rec.onerror = (evt) => {
+        const hint = evt.error === "network" || evt.error === "not-allowed"
+          ? "Browser blocked mic/speech service (common in embedded views). Type above & click ▶ Run & Speak."
+          : evt.error;
+        out.innerHTML = `<span class="pill err">Mic: ${evt.error}</span> ${hint}`;
+      };
+      rec.onend = () => { btn.textContent = "🎤 Speak"; };
+      rec.start();
+    }
+  </script>
+</body>
+</html>
