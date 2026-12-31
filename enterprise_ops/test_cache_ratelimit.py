@@ -2,7 +2,7 @@
 Verify RBAC-Scoped TTL Cache & Sliding-Window Rate Limiter.
 
 Run:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/enterprise_ops/test_cache_ratelimit.py
+    python enterprise_ops/test_cache_ratelimit.py
 """
 
 import time

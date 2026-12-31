@@ -3,7 +3,7 @@
 Fires 20 simultaneous JWT-authenticated requests at FastAPI and measures success rate & p95 latency.
 
 Run:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/enterprise_ops/load_test.py
+    python enterprise_ops/load_test.py
 """
 
 from __future__ import annotations
