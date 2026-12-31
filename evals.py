@@ -8,10 +8,10 @@ Evaluates Pipu across 3 industry-standard evaluation layers:
 
 Usage:
     # Run all 12 evals (Offline + Live E2E with Groq/Tavily + saves pipu/eval_report.json):
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/pipu/evals.py
+    python evals.py
 
     # Run fast deterministic offline checks only (< 1 second, 0 API tokens):
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/pipu/evals.py --mode offline
+    python evals.py --mode offline
 """
 
 from __future__ import annotations

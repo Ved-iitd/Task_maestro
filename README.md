@@ -24,27 +24,43 @@ User Input (CLI / LangGraph Studio)
 
 ---
 
-## 🚀 Quick Commands (Run From Any Folder)
+## ⚙️ Setup & Installation
 
-### 1. Daily Interactive CLI (Persistent SQLite)
 ```bash
-/Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/pipu/cli.py
+# 1. Create and activate a virtual environment
+python3 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Configure environment variables
+# Create a .env file with GROQ_API_KEY (and optional TAVILY_API_KEY / LANGSMITH_API_KEY)
+```
+
+---
+
+## 🚀 Running Pipu
+
+### 1. Interactive Terminal CLI (Persistent SQLite)
+```bash
+python cli.py
 ```
 *Inside CLI:* `/tasks`, `/profile`, `/rules`, `/notes`, `/note Title :: Text`, `/stream`, `/new`, `/quit`.
 
 ### 2. Visual LangGraph / LangSmith Studio Server
 ```bash
-/Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/langgraph dev --config /Users/vedantbardale1000/langchain-academy/pipu/langgraph.json --port 2024
+langgraph dev --config langgraph.json --port 2024
 ```
-*Open:* `https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024` (synced two-way with `pipu_memory.db`!).
+*Open:* `https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024` (synced two-way with `pipu_memory.db`).
 
-### 3. Automated Evaluation Suite (Phase 5)
+### 3. Automated Evaluation Suite
 ```bash
-# Instant deterministic subsystem evals (< 1s, 0 API tokens):
-/Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/pipu/evals.py --mode offline
+# Deterministic subsystem evals (< 1s, 0 API tokens):
+python evals.py --mode offline
 
 # Full 12-test suite (Offline + Live Trajectory, Memory, HITL, RAG & LLM-as-a-Judge):
-/Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/pipu/evals.py --mode full
+python evals.py --mode full
 ```
 
 ---
