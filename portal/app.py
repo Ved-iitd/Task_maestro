@@ -10,7 +10,7 @@ Serves a single interactive website (`http://127.0.0.1:8050`) to run and test:
   7. Low-Latency Voice AI Pipeline (`voice_agent/`)
 
 Run:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/uvicorn portal.app:app --reload --port 8050
+    uvicorn portal.app:app --reload --port 8050
 """
 
 from __future__ import annotations

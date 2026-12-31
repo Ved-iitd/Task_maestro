@@ -2,7 +2,7 @@
 Phase 1 Demo: Verify Pipu's cross-thread long-term memory (Profile, ToDos, Instructions).
 
 Run from repo root:
-    ./lc-academy-env/bin/python pipu/demo_phase1.py
+    python pipu/demo_phase1.py
 """
 
 import os

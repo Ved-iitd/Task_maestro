@@ -2,7 +2,7 @@
 Verify JWT Auth, PII Redaction, and Event-Driven Webhooks.
 
 Run:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/enterprise_ops/test_security_webhooks.py
+    python enterprise_ops/test_security_webhooks.py
 """
 
 from fastapi.testclient import TestClient

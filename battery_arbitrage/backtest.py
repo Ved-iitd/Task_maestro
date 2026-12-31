@@ -6,7 +6,7 @@ MILP Battery Storage Arbitrage Optimizer & Backtester (`battery_arbitrage/backte
   - Settles P&L on actual IEX prices and benchmarks vs. a dumb Night-Charge/Evening-Discharge rule
 
 Run:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/battery_arbitrage/backtest.py
+    python battery_arbitrage/backtest.py
 """
 
 from __future__ import annotations

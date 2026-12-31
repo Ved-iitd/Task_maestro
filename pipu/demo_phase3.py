@@ -2,7 +2,7 @@
 Phase 3 Verification: Test Pipu's Web Search, Guardrails, and Human-in-the-Loop (interrupt) safety.
 
 Run from anywhere:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/pipu/demo_phase3.py
+    python pipu/demo_phase3.py
 """
 
 from pathlib import Path

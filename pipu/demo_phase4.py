@@ -2,7 +2,7 @@
 Phase 4 Verification: Test Pipu's Agentic RAG (Hybrid Notes Search + Relevance Grader + Web Fallback).
 
 Run from anywhere:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/pipu/demo_phase4.py
+    python pipu/demo_phase4.py
 """
 
 from pathlib import Path

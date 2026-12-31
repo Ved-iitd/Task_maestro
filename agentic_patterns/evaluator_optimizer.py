@@ -5,7 +5,7 @@ Pattern 1 — Evaluator-Optimizer (Actor <-> Critic) Loop (`agentic_patterns/eva
   - Loops back with specific feedback until PASS or `revisions >= max_revisions`
 
 Run:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/agentic_patterns/evaluator_optimizer.py
+    python agentic_patterns/evaluator_optimizer.py
 """
 
 from __future__ import annotations

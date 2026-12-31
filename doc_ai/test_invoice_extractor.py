@@ -5,7 +5,7 @@ Verify Document AI Invoice Extractor (`doc_ai/test_invoice_extractor.py`):
   3. Hallucinated grand total is caught & rejected deterministically
 
 Run:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/doc_ai/test_invoice_extractor.py
+    python doc_ai/test_invoice_extractor.py
 """
 
 from pydantic import ValidationError

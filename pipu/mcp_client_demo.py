@@ -6,10 +6,10 @@ performing the JSON-RPC handshake, discovering tools/resources, and calling them
 
 Usage:
     # 1. Inspect discovered MCP tools, call list_tasks & read resource over stdio:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/pipu/mcp_client_demo.py
+    python pipu/mcp_client_demo.py
 
     # 2. Let an external Qwen LLM dynamically discover & call Pipu's MCP tools:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/pipu/mcp_client_demo.py --ask "List my open tasks and check my notes on CRAG"
+    python pipu/mcp_client_demo.py --ask "List my open tasks and check my notes on CRAG"
 """
 
 from __future__ import annotations

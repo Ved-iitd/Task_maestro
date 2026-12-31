@@ -2,7 +2,7 @@
 Verify Durable Job Queue, Automatic Retry, and FastAPI Status Polling.
 
 Run:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/job_queue/test_job_queue.py
+    python job_queue/test_job_queue.py
 """
 
 import tempfile

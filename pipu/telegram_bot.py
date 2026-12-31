@@ -8,7 +8,7 @@ Setup (30 seconds):
   1. Open Telegram -> search `@BotFather` -> send `/newbot` -> copy the token (`123456:ABC-...`).
   2. Add `TELEGRAM_BOT_TOKEN=123456:ABC-...` to your `.env` file (optional: `TELEGRAM_DEFAULT_USER=vedant`).
   3. Run:
-     /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/pipu/telegram_bot.py
+     python pipu/telegram_bot.py
 """
 
 from __future__ import annotations

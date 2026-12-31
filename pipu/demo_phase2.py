@@ -2,7 +2,7 @@
 Phase 2 Verification: Test Pipu's LangGraph + Persistent SQLite Storage across restarts.
 
 Run from anywhere:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/pipu/demo_phase2.py
+    python pipu/demo_phase2.py
 """
 
 from pathlib import Path

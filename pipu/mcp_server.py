@@ -9,10 +9,10 @@ three core primitives:
   3. @mcp.prompt()   — Reusable workflow prompt templates (`daily_standup`)
 
 Run over stdio (standard for local IDE / Desktop AI clients):
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/pipu/mcp_server.py
+    python pipu/mcp_server.py
 
 Or run over Streamable HTTP (port 8001):
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/pipu/mcp_server.py --http
+    python pipu/mcp_server.py --http
 """
 
 from __future__ import annotations

@@ -6,7 +6,7 @@ Verify Playwright Browser Agent (`browser_agent/test_browser_agent.py`):
   4. Reject (`no`) keeps Status: Pending; Approve (`yes`) clicks `#pay-btn` and submits!
 
 Run:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/browser_agent/test_browser_agent.py
+    python browser_agent/test_browser_agent.py
 """
 
 from pathlib import Path

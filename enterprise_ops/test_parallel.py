@@ -2,7 +2,7 @@
 Verify Parallel Multi-Agent `Send()` fan-out, `operator.add` reducer, and wall-clock speedup.
 
 Run offline:
-    AUDIT_OFFLINE_MOCK=1 /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/enterprise_ops/test_parallel.py
+    AUDIT_OFFLINE_MOCK=1 python enterprise_ops/test_parallel.py
 """
 
 import os

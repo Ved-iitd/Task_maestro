@@ -2,7 +2,7 @@
 FastAPI Backend + SSE Streaming Server for Pipu (`pipu/api.py`).
 
 Run locally:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/uvicorn pipu.api:app --reload --port 8000
+    uvicorn pipu.api:app --reload --port 8000
 
 Then open:
     • Live Browser Chat UI:  http://127.0.0.1:8000

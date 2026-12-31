@@ -5,7 +5,7 @@ Verify Low-Latency Voice AI Pipeline (`voice_agent/test_voice_pipeline.py`):
   3. Verifies instant `barge_in_event` cancellation
 
 Run:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/voice_agent/test_voice_pipeline.py
+    python voice_agent/test_voice_pipeline.py
 """
 
 import asyncio

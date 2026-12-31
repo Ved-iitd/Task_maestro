@@ -10,7 +10,7 @@ Tests all 6 core agent parameters:
   6. Full SQLite restart + cross-thread recall + LangSmith trace upload
 
 Run from anywhere:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/pipu/check_pipu.py
+    python pipu/check_pipu.py
 """
 
 from pathlib import Path

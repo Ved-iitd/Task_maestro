@@ -3,10 +3,10 @@ Interactive & Single-Shot CLI for Pipu (Phases 2–3: Persistent SQLite + HITL G
 
 Usage:
     # Interactive daily chat (persists to pipu/pipu_memory.db):
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/pipu/cli.py
+    python pipu/cli.py
 
     # Single-shot command:
-    /Users/vedantbardale1000/langchain-academy/lc-academy-env/bin/python /Users/vedantbardale1000/langchain-academy/pipu/cli.py --once "What are my open tasks?"
+    python pipu/cli.py --once "What are my open tasks?"
 """
 
 from __future__ import annotations
